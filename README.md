@@ -4,7 +4,6 @@ Browser extension to save multiple [itch.io](https://itch.io/) sessions and swit
 
 > **Disclaimer:** This is an independent open-source project and is **not affiliated with, endorsed by, or officially connected to itch.io**.
 
----
 
 ## Supported Browsers
 
@@ -13,7 +12,6 @@ Browser extension to save multiple [itch.io](https://itch.io/) sessions and swit
 | Google Chrome | Supported |
 | Other browsers | Planned |
 
----
 
 ## Supported Languages
 
@@ -23,7 +21,6 @@ Browser extension to save multiple [itch.io](https://itch.io/) sessions and swit
 | Italian | `it` | Supported |
 | Other languages | — | Planned |
 
----
 
 ## Features
 
@@ -33,7 +30,6 @@ Browser extension to save multiple [itch.io](https://itch.io/) sessions and swit
 - **Real logout**: *Log out from this account* (in the popup or in the itch.io menu) ends that session on the itch.io server and removes it from the list, so its cookies can no longer be used.
 - **Multi-store support**: resolves the active tab's Chrome cookie store (`storeId`) so normal and separate browser windows/profiles stay isolated.
 
----
 
 ## Manual Installation
 
@@ -45,7 +41,6 @@ Browser extension to save multiple [itch.io](https://itch.io/) sessions and swit
 4. Select the project folder (`Itch_BrowserAccountSwitcher`).
 5. Pin the **Account Switcher for itch.io** icon to the toolbar for quick access.
 
----
 
 ## How to Use
 
@@ -57,7 +52,6 @@ Browser extension to save multiple [itch.io](https://itch.io/) sessions and swit
 2. **From the extension popup**:
    - Click the extension icon in the Chrome toolbar to view the active session, rename accounts with custom labels, or remove saved profiles.
 
----
 
 ## Architecture
 
@@ -87,7 +81,6 @@ store/
 PRIVACY.md                    # Privacy policy
 ```
 
----
 
 ## Privacy & Security
 
@@ -102,7 +95,6 @@ Full privacy policy: [PRIVACY.md](PRIVACY.md).
 - **Cloudflare & game cookies preserved**: only root-domain session cookies (`itch.io` / `.itch.io`) are managed; Cloudflare cookies (`cf_clearance`, `__cf_bm`, etc.), analytics cookies, and creator game subdomain cookies (`*.itch.io`) are never touched.
 - **Minimal permissions**: `cookies`, `storage`, and host access limited to `https://itch.io/*` and `https://*.itch.io/*`.
 
----
 
 ## Automated Tests
 
@@ -112,8 +104,19 @@ Requires Node.js (tested with v24):
 node tests/run-tests.mjs
 ```
 
----
 
 ## Contributing
 
 Contributions of any kind are very welcome! Whether it's bug reports, feature suggestions, support for additional browsers, new translations, or pull requests, feel free to open an issue or submit a PR.
+
+
+## Donations
+
+If you find this extension useful and would like to support its development, you can buy me a coffee on [Ko-fi](https://ko-fi.com/kojimo).
+
+
+## License
+
+This project is licensed under the GNU General Public License v3.0 — see the [LICENSE](LICENSE) file for details.
+
+Icons are provided by [Font Awesome Free 6.x](https://fontawesome.com/) under the [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) license.
