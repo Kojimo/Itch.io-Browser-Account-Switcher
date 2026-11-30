@@ -1,8 +1,27 @@
 # Account Switcher for itch.io
 
-Chrome extension (**Manifest V3**, zero external dependencies) to save multiple [itch.io](https://itch.io/) sessions and switch between accounts with **one click**, without logging out and back in every time.
+Browser extension (**Manifest V3**, zero external dependencies) to save multiple [itch.io](https://itch.io/) sessions and switch between accounts with **one click**, without logging out and back in every time.
 
 > **Disclaimer:** This is an independent open-source project and is **not affiliated with, endorsed by, or officially connected to itch.io**.
+
+---
+
+## Supported Browsers
+
+| Browser | Status |
+| --- | --- |
+| Google Chrome | Supported |
+| Other browsers | Planned |
+
+---
+
+## Supported Languages
+
+| Language | Code | Status |
+| --- | --- | --- |
+| English | `en` | Supported |
+| Italian | `it` | Supported |
+| Other languages | — | Planned |
 
 ---
 
@@ -16,7 +35,9 @@ Chrome extension (**Manifest V3**, zero external dependencies) to save multiple 
 
 ---
 
-## Installation in Chrome
+## Manual Installation
+
+### Google Chrome
 
 1. Open Chrome and go to `chrome://extensions`.
 2. Enable **Developer mode** (toggle in the top-right corner).
@@ -90,3 +111,9 @@ Requires Node.js (tested with v24):
 ```powershell
 node tests/run-tests.mjs
 ```
+
+---
+
+## Contributing
+
+Contributions of any kind are very welcome! Whether it's bug reports, feature suggestions, support for additional browsers, new translations, or pull requests, feel free to open an issue or submit a PR.
