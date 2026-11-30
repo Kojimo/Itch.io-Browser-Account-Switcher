@@ -1,6 +1,6 @@
 # Account Switcher for itch.io
 
-Browser extension (**Manifest V3**, zero external dependencies) to save multiple [itch.io](https://itch.io/) sessions and switch between accounts with **one click**, without logging out and back in every time.
+Browser extension to save multiple [itch.io](https://itch.io/) sessions and switch between accounts with **one click**, without logging out and back in every time.
 
 > **Disclaimer:** This is an independent open-source project and is **not affiliated with, endorsed by, or officially connected to itch.io**.
 
