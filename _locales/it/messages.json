@@ -1,0 +1,10 @@
+{
+  "extName": {
+    "message": "Account Switcher for itch.io",
+    "description": "Nome dell'estensione."
+  },
+  "extDescription": {
+    "message": "Passa da un account itch.io all’altro con un clic, senza logout e login. Non affiliata a itch.io.",
+    "description": "Descrizione breve (max 132 caratteri)."
+  }
+}

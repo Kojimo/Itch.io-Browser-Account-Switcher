@@ -1,0 +1,282 @@
+/*
+ * Styles for the Account Switcher for itch.io UI. They are loaded inside the
+ * closed shadow roots created by itch-menu.js, so itch.io page styles do not
+ * reach these elements: the look of itch.io's menu rows (.link_row) and panel
+ * buttons (.panel_button) is reproduced here, reusing itch.io's CSS custom
+ * properties, which do inherit into shadow trees.
+ */
+
+.ias-menu {
+  display: flex;
+  flex-direction: column;
+}
+
+.ias-divider {
+  height: 0;
+  margin: 4px 0;
+  border-top: 1px solid rgba(128, 128, 128, 0.22);
+}
+
+.ias-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 28px;
+  margin: 0;
+  padding: 5px 14px;
+  box-sizing: border-box;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  font: inherit;
+  font-size: 15px;
+  letter-spacing: 0.03em;
+  line-height: 1.25;
+  color: inherit;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.12s ease, opacity 0.12s ease;
+}
+
+.ias-item:hover:not(.ias-is-active):not(.ias-is-busy) {
+  background-color: var(--itchio_light_highlight, rgba(128, 128, 128, 0.12));
+  color: var(--itchio_link_color, #da2c49);
+}
+
+.ias-item.ias-is-active {
+  cursor: default;
+  background-color: rgba(62, 207, 142, 0.1);
+}
+
+.ias-item.ias-is-busy {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.ias-logout-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  margin-left: 4px;
+  border-radius: 4px;
+  color: inherit;
+  opacity: 0.55;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: opacity 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.ias-logout-btn:hover {
+  opacity: 1;
+  background-color: rgba(239, 68, 68, 0.14);
+  color: #ef4444;
+}
+
+.ias-avatar {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 9px;
+  font-weight: 700;
+  color: #ffffff;
+  user-select: none;
+}
+
+.ias-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.ias-action-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.85;
+}
+
+.ias-label-wrap {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.ias-label {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.25;
+}
+
+.ias-sub {
+  font-size: 11px;
+  line-height: 1.2;
+  opacity: 0.68;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ias-badge {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 999px;
+}
+
+.ias-badge-active {
+  color: #16a34a;
+  background: rgba(34, 197, 94, 0.15);
+}
+
+.ias-badge-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.ias-badge-expired {
+  color: #d97706;
+  background: rgba(245, 158, 11, 0.16);
+}
+
+.ias-guard {
+  margin: 4px 8px 6px;
+  padding: 8px 9px;
+  border-radius: 6px;
+  border: 1px solid rgba(250, 92, 92, 0.45);
+  background: rgba(250, 92, 92, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12px;
+}
+
+.ias-guard-text {
+  margin: 0;
+  line-height: 1.3;
+  color: inherit;
+}
+
+.ias-guard-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.ias-btn {
+  border: 1px solid rgba(128, 128, 128, 0.35);
+  border-radius: 4px;
+  padding: 3px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  background: transparent;
+  color: inherit;
+}
+
+.ias-btn:hover:not(:disabled) {
+  background: rgba(128, 128, 128, 0.14);
+}
+
+.ias-btn-primary {
+  background: #fa5c5c;
+  border-color: #fa5c5c;
+  color: #ffffff;
+}
+
+.ias-btn-primary:hover:not(:disabled) {
+  background: #e94a4a;
+}
+
+.ias-status-msg {
+  padding: 4px 12px;
+  font-size: 11.5px;
+  color: #ef4444;
+}
+
+/* Logged-out quick switcher inside .user_panel_widget */
+.ias-loggedout-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.ias-loggedout-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  box-sizing: border-box;
+  height: 30px;
+  margin-inline-start: 10px;
+  padding: 0 15px;
+  border: 2px solid var(--itchio_border_color, rgba(128, 128, 128, 0.45));
+  border-radius: 3px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 14px;
+  font-weight: bold;
+  line-height: 26px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all 0.1s ease;
+}
+
+.ias-loggedout-btn:hover {
+  background: rgba(255, 255, 255, 0.8);
+  color: #ff2449;
+}
+
+.ias-loggedout-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  min-width: 210px;
+  max-width: 260px;
+  padding: 4px 0;
+  border-radius: 4px;
+  border: 1px solid rgba(128, 128, 128, 0.28);
+  background: var(--ias-menu-bg, #ffffff);
+  color: var(--ias-menu-fg, #222222);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+  z-index: 9999;
+}
+
+.ias-loggedout-menu.ias-dark {
+  --ias-menu-bg: #222228;
+  --ias-menu-fg: #f2f2f6;
+}
+
+.ias-loggedout-menu .ias-item {
+  padding: 7px 12px;
+  font-size: 13px;
+}
+
+.ias-version-footer {
+  padding: 4px 12px 2px;
+  font-size: 11px;
+  opacity: 0.6;
+  text-align: center;
+  user-select: none;
+}

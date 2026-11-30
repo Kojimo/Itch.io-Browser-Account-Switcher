@@ -1,0 +1,92 @@
+# Account Switcher for itch.io
+
+Chrome extension (**Manifest V3**, zero external dependencies) to save multiple [itch.io](https://itch.io/) sessions and switch between accounts with **one click**, without logging out and back in every time.
+
+> **Disclaimer:** This is an independent open-source project and is **not affiliated with, endorsed by, or officially connected to itch.io**.
+
+---
+
+## Features
+
+- **In-page account switcher**: injects saved accounts directly into the itch.io user menu (and a quick switcher when logged out), adapting to light/dark themes and English/Italian locales.
+- **Toolbar popup**: manage saved accounts, assign custom labels (e.g. `Studio`, `Personal`), check session expiration status, and switch or add accounts.
+- **Non-destructive account switching**: adding a new account clears local session cookies without calling itch.io's `/logout`, keeping previously saved sessions valid on the server.
+- **Real logout**: *Log out from this account* (in the popup or in the itch.io menu) ends that session on the itch.io server and removes it from the list, so its cookies can no longer be used.
+- **Multi-store support**: resolves the active tab's Chrome cookie store (`storeId`) so normal and separate browser windows/profiles stay isolated.
+
+---
+
+## Installation in Chrome
+
+1. Open Chrome and go to `chrome://extensions`.
+2. Enable **Developer mode** (toggle in the top-right corner).
+3. Click **Load unpacked**.
+4. Select the project folder (`Itch_BrowserAccountSwitcher`).
+5. Pin the **Account Switcher for itch.io** icon to the toolbar for quick access.
+
+---
+
+## How to Use
+
+1. **Directly from the itch.io menu**:
+   - Open the user menu in the top-right corner on `https://itch.io/`.
+   - Saved accounts appear under **Settings**. Click any saved account to switch sessions instantly, or click **Add account** / **Aggiungi account** to sign in to another account.
+   - To sign in to another account, use **Add account / Aggiungi account**: it only clears session cookies locally, keeping already-saved accounts valid.
+   - To get rid of an account, use the **log out** icon next to it: the extension logs that session out on itch.io and removes it from the list. If itch.io cannot be reached (offline, Cloudflare check), the account is still removed and a warning tells you to log out from itch.io yourself.
+2. **From the extension popup**:
+   - Click the extension icon in the Chrome toolbar to view the active session, rename accounts with custom labels, or remove saved profiles.
+
+---
+
+## Architecture
+
+```text
+manifest.json                 # Manifest V3 configuration & minimal permissions
+src/
+  background.js               # Service worker: message routing, trust boundary, tab reload/sync
+  lib/
+    cookies.js                # Cookie snapshot, filtering, clear, and restore
+    itch.js                   # itch.io user detection, HTML parsing, avatar URL sanitization
+    storage.js                # Local account state persistence (chrome.storage.local)
+    switcher.js               # Atomic account switch, save, sync, and login preparation
+    ui-state.js               # Strips raw cookies before sending state to UI layers
+  content/
+    itch-menu.js              # Classic MV3 content script injecting the in-page switcher (closed Shadow DOM)
+    itch-menu.css             # Styles loaded inside the switcher's shadow roots
+  popup/
+    popup.html / .css / .js   # Extension toolbar popup UI
+  locales/                    # UI strings (en, it)
+_locales/                     # Extension name/description for Chrome and the Web Store (en, it)
+tests/
+  run-tests.mjs               # Node.js unit & integration tests with Chrome API mocks
+scripts/
+  package.ps1                 # Builds the zip to upload to the Chrome Web Store
+store/
+  chrome-web-store.md         # Store listing and "Privacy practices" texts
+PRIVACY.md                    # Privacy policy
+```
+
+---
+
+## Privacy & Security
+
+Full privacy policy: [PRIVACY.md](PRIVACY.md).
+
+- **Local storage only**: all saved sessions are stored exclusively in `chrome.storage.local` in your browser (never synced to the cloud, no external servers, no telemetry). They are **not encrypted**: anyone (or any malware) with access to your browser profile could read them, as with the browser's own cookies.
+- **Isolated storage access**: the service worker enforces `TRUSTED_CONTEXTS` on `chrome.storage.local`, and `sanitizeStateForUi` strips all raw cookies before sending state to the popup or content script.
+- **Verified identity & sender checks**: the service worker validates message origins (`isAllowedSender`), binds content-script actions to the sender tab's `storeId`, and verifies logged-in identity directly against `https://itch.io/` rather than trusting page DOM claims.
+- **Hidden from page scripts**: the in-page switcher is rendered in closed shadow roots, so itch.io page scripts (and third-party scripts they load) cannot read the saved account list or drive its controls.
+- **Untrusted event & URL guards**: injected controls ignore synthetic events (`!event.isTrusted`), and avatar URLs are restricted to `https:` on `itch.io` / `itch.zone` hosts.
+- **Real logout on removal**: removing an account logs its session out on itch.io (`POST /logout` with the page CSRF token, then verified). Operations run one at a time so the brief cookie swap needed to log out a non-active account is never seen or saved by other actions.
+- **Cloudflare & game cookies preserved**: only root-domain session cookies (`itch.io` / `.itch.io`) are managed; Cloudflare cookies (`cf_clearance`, `__cf_bm`, etc.), analytics cookies, and creator game subdomain cookies (`*.itch.io`) are never touched.
+- **Minimal permissions**: `cookies`, `storage`, and host access limited to `https://itch.io/*` and `https://*.itch.io/*`.
+
+---
+
+## Automated Tests
+
+Requires Node.js (tested with v24):
+
+```powershell
+node tests/run-tests.mjs
+```

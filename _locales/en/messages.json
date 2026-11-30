@@ -1,0 +1,10 @@
+{
+  "extName": {
+    "message": "Account Switcher for itch.io",
+    "description": "Extension name shown in Chrome and in the Chrome Web Store."
+  },
+  "extDescription": {
+    "message": "Switch between your itch.io accounts in one click, without logging out and back in. Not affiliated with itch.io.",
+    "description": "Short description (max 132 characters)."
+  }
+}
