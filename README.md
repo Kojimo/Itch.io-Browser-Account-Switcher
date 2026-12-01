@@ -1,3 +1,5 @@
+![Account Switcher for itch.io](assets/banners/marquee-promo-tile-rounded.png)
+
 # Account Switcher for itch.io
 
 Browser extension to save multiple [itch.io](https://itch.io/) sessions and switch between accounts with **one click**, without logging out and back in every time.
