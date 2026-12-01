@@ -41,6 +41,12 @@ Avatar images are loaded from itch.io (`itch.io` / `itch.zone`). No other site i
 
 The use of information received from Google APIs adheres to the [Chrome Web Store User Data Policy](https://developer.chrome.com/docs/webstore/program-policies/user-data-faq), including the Limited Use requirements. Data is used only to provide the account switching feature, is not sold, is not transferred to third parties, and is not used for advertising, credit-worthiness or any purpose unrelated to that feature.
 
+## Disclaimer of Warranty & Limitation of Liability
+
+This extension is provided on an **"AS IS"** and **"AS AVAILABLE"** basis, without warranties of any kind, either express or implied. While reasonable efforts are made to follow security best practices, the developers make no guarantee regarding the absolute security of locally stored session data.
+
+To the fullest extent permitted by applicable law, the authors and contributors shall **not be liable** for any data breaches, leaks, unauthorized access to your accounts, or any direct, indirect, incidental, or consequential damages arising out of or in connection with the use or inability to use this extension.
+
 ## Contact
 
 Questions or requests: open an issue at <https://github.com/Kojimo/Itch.io-Browser-Account-Switcher/issues>.

@@ -96,6 +96,13 @@ Full privacy policy: [PRIVACY.md](PRIVACY.md).
 - **Minimal permissions**: `cookies`, `storage`, and host access limited to `https://itch.io/*` and `https://*.itch.io/*`.
 
 
+## Security & Disclaimer of Liability
+
+Although every reasonable precaution has been taken in designing this extension—such as storing all data exclusively in your browser's local storage with no external servers, analytics, or third-party data transmission—no software can guarantee absolute security.
+
+Because session cookies are stored locally in your browser profile, anyone with access to your device, browser profile, or system (including via malware or shared access) could potentially access them. By using this extension, you acknowledge these risks and agree that the authors and contributors **cannot be held liable** for any data leaks, unauthorized account access, loss of data, or any direct or indirect damages resulting from its use.
+
+
 ## Automated Tests
 
 Requires Node.js (tested with v24):
@@ -112,10 +119,11 @@ Contributions of any kind are very welcome! Whether it's bug reports, feature su
 Please note: completely vibe-coded and/or undocumented code will be rejected, as well as any AI-generated image or audio asset.
 
 
-## Donations
+## Support
 
-If you find this extension useful and would like to support its development, you can buy me a coffee on [Ko-fi](https://ko-fi.com/kojimo).
+If you find this extension useful and would like to support its development and my other works, you can buy me a coffee on [Ko-fi](https://ko-fi.com/kojimo).
 
+You can also follow me on my website [kojimo.github.io](kojimo.github.io) or [on my social medias](https://linktr.ee/kojimo) to stay updated on this and other projects!
 
 ## License
 
