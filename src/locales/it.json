@@ -20,6 +20,7 @@
     "logoutFailed": "Rimosso dall'elenco, ma itch.io non ha confermato il logout. Esci da itch.io per chiudere quella sessione."
   },
   "popup": {
+    "openGithub": "Apri repository GitHub",
     "openItch": "Apri itch.io",
     "refreshState": "Aggiorna stato sessione",
     "connectedAccounts": "Account connessi",

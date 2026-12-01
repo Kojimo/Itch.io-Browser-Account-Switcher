@@ -9,10 +9,10 @@ Browser extension to save multiple [itch.io](https://itch.io/) sessions and swit
 
 ## Supported Browsers
 
-| Browser | Status |
-| --- | --- |
-| Google Chrome | Supported |
-| Other browsers | Planned |
+| Browser | Status | Download |
+| --- | --- | --- |
+| Google Chrome | Supported | In review |
+| Other browsers | Planned | — |
 
 
 ## Supported Languages

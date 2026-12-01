@@ -20,6 +20,7 @@
     "logoutFailed": "Removed from the list, but itch.io did not confirm the logout. Log out from itch.io to end that session."
   },
   "popup": {
+    "openGithub": "Open GitHub repository",
     "openItch": "Open itch.io",
     "refreshState": "Refresh session state",
     "connectedAccounts": "Connected accounts",

@@ -121,6 +121,7 @@ const accountsList = document.getElementById('accountsList');
 const accountsCount = document.getElementById('accountsCount');
 const addNewAccountBtn = document.getElementById('addNewAccountBtn');
 const newLoginConfirm = document.getElementById('newLoginConfirm');
+const openGithubBtn = document.getElementById('openGithubBtn');
 const openItchBtn = document.getElementById('openItchBtn');
 const refreshBtn = document.getElementById('refreshBtn');
 const toastEl = document.getElementById('toast');
@@ -626,7 +627,7 @@ function renderInfoPanel() {
   list.className = 'info-list';
 
   const rows = [
-    { label: t.authorLabel, value: 'Kojimo' },
+    { label: t.authorLabel, value: 'Kojimo', url: 'https://kojimo.github.io' },
     {
       label: t.contributorsLabel,
       value: t.contributorsValue,
@@ -848,6 +849,13 @@ if (infoBtn) {
   });
 }
 
+if (openGithubBtn) {
+  openGithubBtn.addEventListener('click', () => {
+    chrome.tabs.create({ url: 'https://github.com/Kojimo/Itch.io-Browser-Account-Switcher' });
+    window.close();
+  });
+}
+
 openItchBtn.addEventListener('click', () => {
   chrome.tabs.create({ url: 'https://itch.io/' });
   window.close();
@@ -865,6 +873,10 @@ function applyStaticTranslations() {
   const langSelect = document.getElementById('langSelect');
   if (langSelect) {
     langSelect.value = locale;
+  }
+  if (openGithubBtn) {
+    openGithubBtn.title = t.openGithub;
+    openGithubBtn.ariaLabel = t.openGithub;
   }
   openItchBtn.title = t.openItch;
   openItchBtn.ariaLabel = t.openItch;
