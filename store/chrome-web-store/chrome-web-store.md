@@ -14,12 +14,12 @@ Texts for the Developer Dashboard. They are not part of the extension package.
 
 > Account Switcher for itch.io lets creators and players who use more than one itch.io account switch between them in one click, without typing passwords again.
 >
-> • Save the account you are logged in with, then add another one with "Add account".
-> • Switch accounts from the toolbar popup or directly from the itch.io user menu.
-> • Give accounts custom labels (e.g. "Studio", "Personal") and see when a saved session has expired.
-> • "Log out from this account" really logs the session out on itch.io and removes it from the list.
+> • Save the account you are logged in with, then add another one with "Add account".<br>
+> • Switch accounts from the toolbar popup or directly from the itch.io user menu.<br>
+> • Give accounts custom labels (e.g. "Studio", "Personal") and see when a saved session has expired.<br>
+> • "Log out from this account" really logs the session out on itch.io and removes it from the list.<br>
 >
-> Privacy: saved sessions stay only in your browser, on your computer. Nothing is sent to the developer or to third parties; the extension only talks to itch.io. Full policy: https://github.com/Kojimo/Itch.io-Browser-Account-Switcher/blob/main/PRIVACY.md
+> Privacy: saved sessions stay only in your browser, on your computer. Nothing is sent to the developer or to third parties; the extension only talks to itch.io.
 >
 > This is an independent open-source project, not affiliated with, endorsed by, or officially connected to itch.io.
 
