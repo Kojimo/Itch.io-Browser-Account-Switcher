@@ -16,7 +16,7 @@ $zipPath = Join-Path $dist "account-switcher-itchio-$version.zip"
 if (Test-Path $zipPath) { Remove-Item -Force $zipPath }
 
 $files = @(Get-Item (Join-Path $root 'manifest.json'))
-foreach ($dir in @('_locales', 'icons', 'src')) {
+foreach ($dir in @('_locales', 'assets/icons', 'src')) {
     $files += Get-ChildItem -Path (Join-Path $root $dir) -Recurse -File |
         Where-Object { $_.Name -notin @('desktop.ini', '.DS_Store', 'Thumbs.db') }
 }
