@@ -109,6 +109,8 @@ node tests/run-tests.mjs
 
 Contributions of any kind are very welcome! Whether it's bug reports, feature suggestions, support for additional browsers, new translations, or pull requests, feel free to open an issue or submit a PR.
 
+Please note: completely vibe-coded and/or undocumented code will be rejected, as well as any AI-generated image or audio asset.
+
 
 ## Donations
 
