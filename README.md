@@ -77,7 +77,7 @@ tests/
 scripts/
   package.ps1                 # Builds the zip to upload to the Chrome Web Store
 store/
-  chrome-web-store.md         # Store listing and "Privacy practices" texts
+  chrome-web-store/           # Chrome Web Store listing, privacy texts, and promotional/screenshot assets
 PRIVACY.md                    # Privacy policy
 ```
 
