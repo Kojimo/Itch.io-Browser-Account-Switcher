@@ -12,12 +12,12 @@ jobs:
       contents: write
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
-          node-version: '20'
+          node-version: '24'
 
       - name: Run tests
         run: node tests/run-tests.mjs
@@ -44,4 +44,6 @@ jobs:
           CLIENT_ID: ${{ secrets.CWS_CLIENT_ID }}
           CLIENT_SECRET: ${{ secrets.CWS_CLIENT_SECRET }}
           REFRESH_TOKEN: ${{ secrets.CWS_REFRESH_TOKEN }}
-        run: npx --yes chrome-webstore-upload-cli upload --source "$ZIP_PATH" --auto-publish
+        run: |
+          npx --yes chrome-webstore-upload-cli upload --source "$ZIP_PATH"
+          npx --yes chrome-webstore-upload-cli publish
