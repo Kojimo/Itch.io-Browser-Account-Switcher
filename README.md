@@ -2,6 +2,8 @@
 
 # Account Switcher for itch.io
 
+[![Chrome Web Store](https://img.shields.io/badge/Chrome%20Web%20Store-Install-4285F4?logo=googlechrome&logoColor=white)](https://chromewebstore.google.com/detail/account-switcher-for-itch/nagmppadoodalgnnjnnohkaonfccpegl)
+
 Browser extension to save multiple [itch.io](https://itch.io/) sessions and switch between accounts with **one click**, without logging out and back in every time.
 
 > **Disclaimer:** This is an independent open-source project and is **not affiliated with, endorsed by, or officially connected to itch.io**.
@@ -11,7 +13,7 @@ Browser extension to save multiple [itch.io](https://itch.io/) sessions and swit
 
 | Browser | Status | Download |
 | --- | --- | --- |
-| Google Chrome | Supported | In review |
+| Google Chrome | ✅ | [Chrome Web Store](https://chromewebstore.google.com/detail/account-switcher-for-itch/nagmppadoodalgnnjnnohkaonfccpegl) |
 | Other browsers | Planned | — |
 
 
@@ -19,8 +21,8 @@ Browser extension to save multiple [itch.io](https://itch.io/) sessions and swit
 
 | Language | Code | Status |
 | --- | --- | --- |
-| English | `en` | Supported |
-| Italian | `it` | Supported |
+| English | `en` | ✅ |
+| Italian | `it` | ✅ |
 | Other languages | — | Planned |
 
 
