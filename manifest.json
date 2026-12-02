@@ -1,8 +1,9 @@
 {
   "manifest_version": 3,
   "name": "__MSG_extName__",
-  "version": "1.0.0",
+  "version": "1.0.0.1",
   "description": "__MSG_extDescription__",
+  "homepage_url": "https://github.com/Kojimo/Itch.io-Browser-Account-Switcher",
   "default_locale": "en",
   "permissions": [
     "cookies",
