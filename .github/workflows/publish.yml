@@ -8,6 +8,8 @@ on:
 jobs:
   publish:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -22,9 +24,18 @@ jobs:
 
       - name: Package extension
         run: |
+          VERSION=$(node -p "require('./manifest.json').version")
+          ZIP_PATH="dist/account-switcher-itchio-${VERSION}-google-chrome.zip"
           mkdir -p dist
-          zip -r dist/extension.zip manifest.json _locales assets/icons src \
+          zip -r "$ZIP_PATH" manifest.json _locales assets/icons src \
             -x "*/desktop.ini" "*/.DS_Store" "*/Thumbs.db"
+          echo "ZIP_PATH=$ZIP_PATH" >> "$GITHUB_ENV"
+
+      - name: Attach zip to GitHub Release
+        if: github.event_name == 'release'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release upload "${{ github.event.release.tag_name }}" "$ZIP_PATH" --clobber
 
       - name: Upload and publish to Chrome Web Store
         env:
@@ -32,4 +43,4 @@ jobs:
           CLIENT_ID: ${{ secrets.CWS_CLIENT_ID }}
           CLIENT_SECRET: ${{ secrets.CWS_CLIENT_SECRET }}
           REFRESH_TOKEN: ${{ secrets.CWS_REFRESH_TOKEN }}
-        run: npx --yes chrome-webstore-upload-cli upload --source dist/extension.zip --auto-publish
+        run: npx --yes chrome-webstore-upload-cli upload --source "$ZIP_PATH" --auto-publish
