@@ -12,10 +12,10 @@ jobs:
       contents: write
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v5
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
 
       - name: Setup Node.js
-        uses: actions/setup-node@v5
+        uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
         with:
           node-version: '24'
 
@@ -37,6 +37,9 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: gh release upload "${{ github.event.release.tag_name }}" "$ZIP_PATH" --clobber
 
+      - name: Install publishing tool
+        run: npm ci --ignore-scripts
+
       - name: Upload and publish to Chrome Web Store
         env:
           PUBLISHER_ID: ${{ secrets.CWS_PUBLISHER_ID }}
@@ -45,5 +48,5 @@ jobs:
           CLIENT_SECRET: ${{ secrets.CWS_CLIENT_SECRET }}
           REFRESH_TOKEN: ${{ secrets.CWS_REFRESH_TOKEN }}
         run: |
-          npx --yes chrome-webstore-upload-cli upload --source "$ZIP_PATH"
-          npx --yes chrome-webstore-upload-cli publish
+          npx --no-install chrome-webstore-upload upload --source "$ZIP_PATH"
+          npx --no-install chrome-webstore-upload publish

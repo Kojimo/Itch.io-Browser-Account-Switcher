@@ -1,2 +1,14 @@
 dist/
 logs/
+node_modules/
+
+# IDE
+.vs/
+.vscode/
+.idea/
+*.swp
+
+# File di sistema
+.DS_Store
+Thumbs.db
+desktop.ini

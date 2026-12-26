@@ -1,0 +1,8 @@
+{
+  "name": "account-switcher-itchio",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "chrome-webstore-upload-cli": "4.0.2"
+  }
+}
