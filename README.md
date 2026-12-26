@@ -127,7 +127,7 @@ Please note: completely vibe-coded and/or undocumented code will be rejected, as
 
 If you find this extension useful and would like to support its development and my other works, you can buy me a coffee on [Ko-fi](https://ko-fi.com/kojimo).
 
-You can also follow me on my website [kojimo.github.io](kojimo.github.io) or [on my social medias](https://linktr.ee/kojimo) to stay updated on this and other projects!
+You can also follow me on my website [kojimo.github.io](https://kojimo.github.io) or [on my social medias](https://linktr.ee/kojimo) to stay updated on this and other projects!
 
 ## License
 
